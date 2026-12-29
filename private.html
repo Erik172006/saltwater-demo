@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private dining & gift cards — Saltwater Oyster & Grill</title>
+<meta name="description" content="Host your celebration at Saltwater or give a gift card.">
+<meta name="theme-color" content="#07242b">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2307242b'/%3E%3Cpath d='M10 36c7-8 13-8 18 0s11 8 16 0 7-5 10-2' fill='none' stroke='%23e7bd6a' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='20' r='6' fill='%23f2674d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="private">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top" id="siteTop"></div>
+<main id="main">
+<section class="page-hero" id="pageHero"></section>
+<section class="sec"><div class="wrap">
+  <div class="seg" role="tablist" aria-label="Choose"><button class="on" data-tab="private" role="tab" aria-selected="true">Private dining</button><button data-tab="gift" role="tab" aria-selected="false">Gift cards</button></div>
+  <div class="two pane" data-pane="private">
+    <div class="copy"><h2 id="pTitle"></h2><p class="lead" id="pText"></p><p class="cap" id="pCap"></p>
+      <div class="ar wide"><img id="pImg" alt=""></div></div>
+    <form class="card" id="privForm" novalidate><h3>Tell us about your event</h3>
+      <div class="grid2"><label class="field"><span>Name</span><input name="name" autocomplete="name" required></label><label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label></div>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <div class="grid2"><label class="field"><span>Preferred date</span><input name="event_date" id="pDate" type="date"></label><label class="field"><span>Guests</span><input name="guests" type="number" min="1" max="200" placeholder="e.g. 24"></label></div>
+      <label class="field"><span>What are you celebrating?</span><textarea name="message" rows="4" placeholder="Birthday, rehearsal dinner, company dinner…"></textarea></label>
+      <button class="btn btn-coral btn-block" id="privBtn">Send enquiry</button><p class="form-msg" id="privMsg" role="status"></p></form>
+  </div>
+  <div class="two pane" data-pane="gift" hidden>
+    <div class="copy"><h2>Give a table by the water</h2><p class="lead" id="gText"></p>
+      <div class="ar wide"><img id="gImg" alt=""></div></div>
+    <form class="card" id="giftForm" novalidate><h3>Choose an amount</h3>
+      <div class="amt" id="amtChips"></div>
+      <div class="grid2"><label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label><label class="field"><span>Your phone</span><input name="phone" type="tel" autocomplete="tel"></label></div>
+      <label class="field"><span>Your email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Who is it for?</span><input name="recipient" placeholder="Their name"></label>
+      <fieldset class="radios"><legend>How should we deliver it?</legend>
+        <label><input type="radio" name="delivery" value="email" checked> Email the card</label><label><input type="radio" name="delivery" value="pickup"> I'll pick it up</label></fieldset>
+      <label class="field" id="recipEmailWrap"><span>Recipient's email</span><input name="recipient_email" type="email"></label>
+      <label class="field"><span>Card message (optional)</span><textarea name="message" rows="3"></textarea></label>
+      <button class="btn btn-coral btn-block" id="giftBtn">Request gift card</button><p class="form-msg" id="giftMsg" role="status"></p>
+      <p class="fine">We will confirm and arrange payment with you directly. No payment is taken on this page.</p></form>
+  </div>
+</div></section>
+</main>
+<footer class="foot" id="siteFoot"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

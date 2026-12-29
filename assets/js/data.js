@@ -40,6 +40,16 @@ window.SOLA_DEFAULT = {
     reservation_embed: false,
     reservation_note:
       "Reservations are confirmed by email or phone. For parties larger than 8, please call us.",
+    private_title: "Your celebration, on the water",
+    private_text:
+      "Our covered deck seats up to 40 guests and our raw bar can be reserved for cocktail parties of 60. Tell us about your birthday, rehearsal dinner or company dinner and we will build a menu around it.",
+    private_capacity: "Seats 40 · Cocktails for 60",
+    gift_text:
+      "Give someone an evening of oysters, grilled fish and a table by the water. Gift cards never expire and can be used on food and drinks.",
+    gift_amounts: "50, 100, 150, 250",
+    stat1_number: "12", stat1_label: "Years on the pier",
+    stat2_number: "6", stat2_label: "Boats we buy from",
+    stat3_number: "40", stat3_label: "Seats on the deck",
   },
 
   slides: [
@@ -98,10 +108,28 @@ window.SOLA_DEFAULT = {
     { title: "Private Parties & Groups", event_date: null, event_time: "Wed – Mon", description: "Celebrating something? We host birthdays, rehearsal dinners and group dinners on the deck. Call us to plan your menu.", image_url: U("photo-1559339352-11d035aa65de", 900), active: true },
   ],
 
+  team: [
+    { name: "Marisol Vega", role: "Executive Chef", bio: "Raised on the Gulf coast, Marisol builds the menu around whatever the boats bring in that morning. She keeps every dish short, bright and well seasoned.", image_url: U("photo-1577219491135-ce391730fb2c", 700), sort: 1 },
+    { name: "Theo Lindqvist", role: "Raw Bar Master", bio: "Theo has shucked more than a quarter of a million oysters. Ask him which ones are best tonight.", image_url: U("photo-1583394838336-acd977736f90", 700), sort: 2 },
+    { name: "Priya Nair", role: "Head of Bar", bio: "Priya writes the cocktail list with citrus, herbs and sea salt, and picks wines that love shellfish.", image_url: U("photo-1580489944761-15a19d654956", 700), sort: 3 },
+    { name: "Daniel Okafor", role: "General Manager", bio: "Daniel makes sure every table feels looked after, from the first drink to the last bite of key lime pie.", image_url: U("photo-1560250097-0b93528c311a", 700), sort: 4 },
+  ],
+
+  reviews: [
+    { name: "Hannah R.", rating: 5, body: "The best oysters we have had on this coast. We sat on the deck as the sun went down and did not want to leave.", approved: true },
+    { name: "Marcus T.", rating: 5, body: "Perfectly grilled snapper and a very kind team. We booked a private dinner for twelve and it was effortless.", approved: true },
+    { name: "Elena & Paul", rating: 5, body: "Our anniversary dinner. The seafood tower, the key lime pie, the view. Everything was lovely.", approved: true },
+    { name: "Josh B.", rating: 4, body: "Great lobster roll and cold beer. Come early on Saturdays, the live music fills the deck.", approved: true },
+  ],
+
   gallery: [
     { image_url: U("photo-1414235077428-338989a2e8c0", 900), caption: "Dinner at Saltwater" },
     { image_url: U("photo-1510812431401-41d2bd2722f3", 900), caption: "The bar" },
     { image_url: U("photo-1544025162-d76694265947", 900), caption: "From the grill" },
     { image_url: U("photo-1517248135467-4c7edcad34c4", 900), caption: "The deck" },
+    { image_url: U("photo-1559339352-11d035aa65de", 900), caption: "Inside" },
+    { image_url: U("photo-1467003909585-2f8a72700288", 900), caption: "Grilled salmon" },
+    { image_url: U("photo-1519708227418-c8fd9a32b7a2", 900), caption: "Catch of the day" },
+    { image_url: U("photo-1555396273-367ea4eb4db5", 900), caption: "Evening service" },
   ],
 };
