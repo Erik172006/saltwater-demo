@@ -53,10 +53,10 @@ window.SOLA_DEFAULT = {
   },
 
   slides: [
-    { title: "Fresh from the dock. Simply done.", subtitle: "An oyster bar and grill on the pier at Pelican Bay.", image_url: U("photo-1414235077428-338989a2e8c0"), cta_label: "Reserve a table", cta_link: "#reserve", sort: 1, active: true },
-    { title: "Shucked to order", subtitle: "Oysters, shrimp and chilled seafood towers from the raw bar.", image_url: U("photo-1544025162-d76694265947"), cta_label: "See the menu", cta_link: "#menu", sort: 2, active: true },
-    { title: "Cold beer, crisp wine", subtitle: "Local craft beer, easy white wines and sunset cocktails.", image_url: U("photo-1510812431401-41d2bd2722f3"), cta_label: "Explore the menu", cta_link: "#menu", sort: 3, active: true },
-    { title: "Dinner on the deck", subtitle: "Waterfront tables, a sea breeze and live music on Saturdays.", image_url: U("photo-1517248135467-4c7edcad34c4"), cta_label: "Plan your visit", cta_link: "#visit", sort: 4, active: true },
+    { title: "Fresh from the dock. Simply done.", subtitle: "An oyster bar and grill on the pier at Pelican Bay.", image_url: U("photo-1414235077428-338989a2e8c0"), cta_label: "Reserve a table", cta_link: "#reserve", cta2_label: "See the menu", cta2_link: "#menu", sort: 1, active: true },
+    { title: "Shucked to order", subtitle: "Oysters, shrimp and chilled seafood towers from the raw bar.", image_url: U("photo-1544025162-d76694265947"), cta_label: "See the menu", cta_link: "#menu", cta2_label: "Reserve a table", cta2_link: "#reserve", sort: 2, active: true },
+    { title: "Cold beer, crisp wine", subtitle: "Local craft beer, easy white wines and sunset cocktails.", image_url: U("photo-1510812431401-41d2bd2722f3"), cta_label: "Explore the menu", cta_link: "#menu", cta2_label: "Reserve a table", cta2_link: "#reserve", sort: 3, active: true },
+    { title: "Dinner on the deck", subtitle: "Waterfront tables, a sea breeze and live music on Saturdays.", image_url: U("photo-1517248135467-4c7edcad34c4"), cta_label: "Plan your visit", cta_link: "#visit", cta2_label: "Private dining", cta2_link: "#private", sort: 4, active: true },
   ],
 
   categories: [
