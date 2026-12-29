@@ -31,6 +31,8 @@
   function link(u) {
     u = String(u || "").trim(); if (OLD[u]) u = OLD[u];
     if (LINKMAP[u]) return LINKMAP[u];
+    const sec = u.match(/^#(\w+)\/(\w+)$/);                       // "#home/reviews" = the Reviews block on the home page
+    if (sec && SLUG[sec[1]] !== undefined) return pageUrl(sec[1]) + "#w-" + sec[2];
     return /^(https?:|mailto:|tel:|\/|#)/i.test(u) ? u : "";
   }
   function routeOf(pathname) {
@@ -38,7 +40,13 @@
     rel = rel.replace(/index\.html$/, "").replace(/\/+$/, "");
     return Object.keys(SLUG).find((k) => SLUG[k] === rel) || null;
   }
-  const NAV = [["menu", "Menu"], ["about", "About us"], ["events", "Events"], ["gallery", "Gallery"], ["private", "Private & gifts"]];
+  const NAV_DEFAULT = [["Menu", "#menu"], ["About us", "#about"], ["Events", "#events"], ["Gallery", "#gallery"], ["Private & gifts", "#private"]];
+  const navItems = () => {
+    const n = S.nav && Array.isArray(S.nav.items) ? S.nav.items : NAV_DEFAULT.map(([label, l]) => ({ label, link: l }));
+    return n.filter((i) => i && String(i.label || "").trim() && link(i.link)).map((i) => ({ label: String(i.label).trim(), href: link(i.link), ext: /^https?:/i.test(link(i.link)) && !link(i.link).startsWith(location.origin) }));
+  };
+  const navCta = () => { const c = (S.nav && S.nav.cta) || {}; if (c.show === false) return null; const label = c.label !== undefined && c.label !== "" ? c.label : "Reserve a table"; const href = link(c.link !== undefined && c.link !== "" ? c.link : "#reserve"); return href ? { label, href } : null; };
+  const aTag = (i, cls = "") => `<a ${cls ? `class="${cls}" ` : ""}href="${esc(i.href)}"${i.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(i.label)}</a>`;
 
   /* ---------------- Data ---------------- */
   async function get(path) {
@@ -93,8 +101,8 @@
       <div class="announce" id="announce" hidden><span id="announceText"></span><button id="announceClose" aria-label="Close announcement">×</button></div>
       <header class="nav" id="nav"><div class="nav-in">
         <a class="logo" href="${pageUrl("home")}" aria-label="${esc(S.name)} — home">${LOGO}<span>${esc(short)}</span></a>
-        <nav class="links" id="navLinks" aria-label="Main">${NAV.map(([k, t]) => `<a href="${pageUrl(k)}" data-k="${k}">${t}</a>`).join("")}<a class="btn btn-gold m-only" href="${pageUrl("reserve")}">Reserve a table</a></nav>
-        <a class="btn btn-gold nav-cta" href="${pageUrl("reserve")}">Reserve a table</a>
+        <nav class="links" id="navLinks" aria-label="Main">${navItems().map((i) => aTag(i)).join("")}${navCta() ? aTag(navCta(), "btn btn-gold m-only") : ""}</nav>
+        ${navCta() ? aTag(navCta(), "btn btn-gold nav-cta") : ""}
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
       </div></header>`;
     const hoursL = lines(S.hours), tel = "tel:" + String(S.phone).replace(/[^\d+]/g, "");
@@ -109,7 +117,7 @@
           <p>${hoursL.map(esc).join("<br>")}</p></div>
         <div><h4>Contact</h4><p><a href="${tel}">${esc(S.phone)}</a><br><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
           <p class="soc">${socials.map(([n, u]) => `<a href="${esc(link(u))}" target="_blank" rel="noopener">${n}</a>`).join("")}</p></div>
-        <div><h4>Explore</h4><p class="foot-links">${NAV.map(([k, t]) => `<a href="${pageUrl(k)}">${t}</a>`).join("")}<a href="${pageUrl("reserve")}">Reservations</a><a href="${pageUrl("gift")}">Gift cards</a></p></div>
+        <div><h4>Explore</h4><p class="foot-links">${(() => { const it = navItems(); const extra = [["Reservations", "#reserve"], ["Gift cards", "#gift"]].map(([label, l]) => ({ label, href: link(l) })).filter((x) => !it.some((y) => y.href === x.href)); return it.concat(extra).map((i) => aTag(i)).join(""); })()}</p></div>
       </div>
       <div class="wrap foot-bar"><span>© <span id="year"></span> ${esc(S.name)}. Demo restaurant — not a real business.</span><a href="${esc(S.admin_url || "https://erik172006.github.io/restaurant-website-demo/admin/")}">Staff login</a></div>`;
     $("#year").textContent = new Date().getFullYear();
@@ -660,10 +668,10 @@
     const list = layoutFor(page);
     const frag = list.map((o, i) => `<div class="wx" data-i="${i}">${W[o.w].render(o, ctx) || ""}</div>`).join("");
     main().innerHTML = frag;
-    $$(".wx", main()).forEach((box, i) => { const o = list[i]; const root = box.firstElementChild; if (root && W[o.w].init) W[o.w].init(root, o, ctx); });
+    $$(".wx", main()).forEach((box, i) => { const o = list[i]; const root = box.firstElementChild; if (root && !root.id && !document.getElementById("w-" + o.w)) root.id = "w-" + o.w; if (root && W[o.w].init) W[o.w].init(root, o, ctx); });
     const first = main().firstElementChild?.firstElementChild;
     document.body.classList.toggle("no-hero", !first || !/hero/.test(first.className));
-    $$("#navLinks a[data-k]").forEach((a) => { const on = a.dataset.k === page; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+    $$("#navLinks a:not(.btn)").forEach((a) => { let on = false; try { const u = new URL(a.href, location.href); on = !u.hash && u.origin === location.origin && routeOf(u.pathname) === route; } catch (e) {} a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const t = { home: S.name, menu: "Menu", about: "About us", events: "Events", gallery: "Gallery", reserve: "Reserve a table", private: route === "gift" ? "Gift cards" : "Private dining & gift cards" }[page];
     document.title = page === "home" ? S.name : t + " — " + S.name;
     watch(main());
@@ -671,7 +679,12 @@
   async function navigate(href, push = true) {
     const u = new URL(href, location.href), route = routeOf(u.pathname);
     if (!route) { location.href = href; return; }
-    if (route === curRoute && !u.hash && u.pathname === location.pathname) { scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); return; }
+    if (route === curRoute && u.pathname === location.pathname) {
+      if (push && u.hash !== location.hash) history.pushState(null, "", u.pathname + u.search + u.hash);
+      const el = u.hash ? $(u.hash.replace(/[^#\w-]/g, "")) : null;
+      if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); else scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+      return;
+    }
     const m = main(); m.classList.add("out");
     if (!REDUCED) await sleep(170);
     if (push) history.pushState(null, "", u.pathname + u.search + u.hash);
@@ -690,11 +703,29 @@
   });
   addEventListener("popstate", () => navigate(location.href, false));
 
+  /* ---------------- "Unsubscribe" link from the emails we send ---------------- */
+  async function unsubscribeFromLink() {
+    const q = new URLSearchParams(location.search), id = q.get("unsubscribe"), em = q.get("e");
+    if (!id || !em) return;
+    const bar = document.createElement("div");
+    bar.setAttribute("role", "status");
+    bar.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#0c3b40;color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-width:92vw;font:500 15px/1.4 system-ui,sans-serif";
+    bar.textContent = "Removing you from our mailing list…"; document.body.appendChild(bar);
+    try {
+      if (!LIVE) throw new Error("demo");
+      const r = await fetch(API + "rpc/unsubscribe", { method: "POST", headers: { ...HEAD, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: Number(id), p_email: em }) });
+      if (!r.ok) throw new Error(await r.text());
+      bar.textContent = "You have been unsubscribed. You will not get our emails any more.";
+    } catch (e) { bar.textContent = "We could not unsubscribe you automatically. Please reply to the email and we will remove you."; }
+    history.replaceState(null, "", location.pathname + location.hash);
+    setTimeout(() => bar.remove(), 9000);
+  }
+
   /* ---------------- Boot ---------------- */
   (async () => {
     motionInit();
     DATA = await load(); S = DATA.settings;
-    buildChrome(); lightboxInit();
+    buildChrome(); lightboxInit(); unsubscribeFromLink();
     const route = routeOf(location.pathname) || "home";
     renderRoute(route, location.hash);
     document.body.classList.add("ready");
