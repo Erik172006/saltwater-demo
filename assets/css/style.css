@@ -540,3 +540,10 @@ body.no-hero .top.open{background:transparent;color:#fff}
 .stat strong{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold);-webkit-text-fill-color:var(--gold)}
 .cta{background:var(--lagoon3)}
 .reviews{background:var(--blush)}
+
+/* Mobile comfort: touch-size targets, no iOS input zoom */
+@media (max-width: 760px) {
+  .announce button { width: 44px; height: 44px; right: 2px; padding: 0; display: grid; place-items: center; }
+  .dot { box-sizing: content-box; border-block: 12px solid transparent; background-clip: padding-box; }
+  input, select, textarea { font-size: 16px; }
+}
