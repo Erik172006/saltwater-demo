@@ -500,3 +500,43 @@ body.no-hero .top.open{background:transparent;color:#fff}
 @media (max-width:960px){.glance-grid{grid-template-columns:1fr 1fr}.strip-row{grid-template-columns:repeat(3,1fr)}.events.v-rows .event{flex-direction:column}.events.v-rows .event-img{width:auto;aspect-ratio:16/9}}
 @media (max-width:640px){.glance-grid{grid-template-columns:1fr}.strip-row{grid-template-columns:repeat(2,1fr)}.hero.v-full .hero-shade{background:linear-gradient(180deg,rgba(7,36,43,.55),rgba(7,36,43,.9))}}
 @media (prefers-reduced-motion:reduce){#main,#main.out{transform:none}}
+
+
+/* =====================================================================
+   Calm, restaurant-style motion (no tilt, no floating blobs, no glass)
+   ===================================================================== */
+.announce{background:var(--lagoon3);color:#f6e7c1}
+.hero-glow{display:none}
+.orb,.badge{animation:none}
+.js [data-r]{transform:translateY(12px);transition-duration:.7s}
+.js [data-r=left]{transform:translateX(-18px)}
+.js [data-r=right]{transform:translateX(18px)}
+.js [data-r].in{transform:none}
+
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold2);box-shadow:none}
+.btn-gold:hover{background:var(--gold);box-shadow:0 8px 18px -10px rgba(200,153,63,.9)}
+.btn-coral{box-shadow:none}
+.btn-coral:hover{background:#e65a40}
+
+/* menu sections: a paper menu card instead of a coloured tile */
+.tile{border:1px solid #e3d6bd;background:#fffdf8;box-shadow:none;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s,background .3s}
+.tile::before,.tile::after{display:none}
+.tile h3{transition:color .3s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc);background:#fff;box-shadow:0 16px 26px -20px rgba(7,36,43,.5)}
+.tile:hover h3{color:var(--acc)}
+.t-go i{width:auto;height:auto;border-radius:0;background:none;color:var(--acc);display:inline-block;font-size:1.25rem}
+.tile:hover .t-go i{transform:translateX(5px)}
+
+/* signatures: solid cards, no frosted glass or glow */
+.sigs-bg{display:none}
+.sig{backdrop-filter:none;background:rgba(255,255,255,.05);transition:transform .35s var(--ease),border-color .3s,background .3s}
+.sig:hover{transform:translateY(-3px);border-color:rgba(226,184,102,.55);background:rgba(255,255,255,.08)}
+.sig:hover img{transform:scale(1.04)}
+.event:hover{transform:translateY(-4px);box-shadow:0 22px 34px -24px rgba(7,36,43,.55)}
+.event:hover .event-img img{transform:scale(1.04)}
+
+/* plain gold numbers instead of gradient text; flat bands instead of gradients */
+.stat strong{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.cta{background:var(--lagoon3)}
+.reviews{background:var(--blush)}

@@ -193,14 +193,6 @@
       let tick = false;
       addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { $$("[data-par]").forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; el.style.setProperty("--py", ((r.top + r.height / 2 - innerHeight / 2) * -(+el.dataset.par || 0.08)).toFixed(1) + "px"); }); tick = false; }); }, { passive: true });
     }
-    if (!REDUCED && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-      document.addEventListener("pointermove", (e) => {
-        const c = e.target.closest && e.target.closest(".tilt"); if (!c) return;
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = `perspective(900px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translateY(-4px)`;
-      });
-      document.addEventListener("pointerout", (e) => { const c = e.target.closest && e.target.closest(".tilt"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
-    }
   }
   const watch = (root = document) => $$("[data-r]:not(.in), [data-count]:not(.in)", root).forEach((el) => io.observe(el));
   function countUp(el) {
@@ -521,15 +513,29 @@
     const out = []; for (let t = a; t <= b - 1 + 1e-9; t += 0.5) { const h = Math.floor(t) % 24, mi = t % 1 ? "30" : "00", h12 = h % 12 || 12; out.push(`${h12}:${mi} ${h >= 12 ? "PM" : "AM"}`); }
     return out.length ? out : ["7:00 PM"];
   }
+
+  /* Outside booking page (Cal.com, resmio, OpenTable…). Accepts a link OR the whole <iframe …> code copied from the booking provider. */
+  function bookingInfo(S) {
+    let raw = String(S.reservation_url || "").trim();
+    const m = raw.match(/<iframe[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i);
+    if (m) raw = m[1];
+    raw = raw.replace(/&amp;/g, "&"); if (raw.startsWith("//")) raw = "https:" + raw;
+    const url = /^https:\/\//i.test(raw) ? raw : "";
+    let host = ""; try { host = new URL(url).hostname; } catch (e) {}
+    const isCal = /(^|\.)cal\.com$/i.test(host), isResmio = /(^|\.)resmio\.(com|de)$/i.test(host);
+    const embed = !!url && (S.reservation_embed === true || S.reservation_embed === "true" || isResmio || !!m);   // resmio and pasted iframe code always show on the page
+    const h = Number(S.reservation_height); 
+    return { url, isCal, isResmio, pasted: !!m, embed, height: h >= 300 && h <= 2000 ? h : (isResmio ? 760 : 700) };
+  }
   function bookingCard(resForm) {
-    const bookUrl = /^https:\/\//i.test(String(S.reservation_url || "").trim()) ? String(S.reservation_url).trim() : "";
+    const BK = bookingInfo(S), bookUrl = BK.url;
     if (!bookUrl) return;
-    const embed = S.reservation_embed === true || S.reservation_embed === "true";
+    const embed = BK.embed;
     resForm.hidden = true; resForm.style.display = "none";
     const card = document.createElement("div"); card.className = "card book"; card.id = "extBook";
     const fallback = `<p class="form-msg" style="margin:10px 6px 4px">Calendar not loading? <a target="_blank" rel="noopener" href="${esc(bookUrl)}">Open the booking page</a> or call ${esc(S.phone)}.</p>`;
     if (embed) {
-      let cal = null; try { const u = new URL(bookUrl); if (/(^|\.)cal\.com$/i.test(u.hostname)) cal = u.pathname.replace(/^\/+|\/+$/g, ""); } catch (e) {}
+      let cal = null; try { const u = new URL(bookUrl); if (BK.isCal) cal = u.pathname.replace(/^\/+|\/+$/g, ""); } catch (e) {}
       if (cal) {
         card.innerHTML = '<div id="calEmbed" style="width:100%;min-height:560px;overflow:auto;border-radius:14px;background:#fff"></div>' + fallback;
         (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let dd = C.document; C.Cal = C.Cal || function () { let c = C.Cal; let ar = arguments; if (!c.loaded) { c.ns = {}; c.q = c.q || []; dd.head.appendChild(dd.createElement("script")).src = A; c.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { c.ns[namespace] = c.ns[namespace] || api; p(c.ns[namespace], ar); p(c, ["initNamespace", namespace]); } else p(c, ar); return; } p(c, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -537,8 +543,8 @@
         window.Cal("inline", { elementOrSelector: "#calEmbed", calLink: cal, layout: "month_view", config: { layout: "month_view", theme: "light" } });
         window.Cal("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view" });
       } else {
-        const src = bookUrl + (bookUrl.includes("?") ? "&" : "?") + "embed=true&theme=light&layout=month_view";
-        card.innerHTML = `<iframe title="Book a table" src="${esc(src)}" loading="lazy" style="width:100%;height:700px;border:0;border-radius:14px;background:#fff"></iframe>` + fallback;
+        const src = BK.isResmio || BK.pasted ? bookUrl : bookUrl + (bookUrl.includes("?") ? "&" : "?") + "embed=true&theme=light&layout=month_view";
+        card.innerHTML = `<iframe id="bookFrame" title="Book a table" src="${esc(src)}" loading="lazy" allow="payment" style="width:100%;height:${BK.height}px;border:0;border-radius:14px;background:#fff"></iframe>` + fallback;
       }
     } else card.innerHTML = `<h2>Book online</h2><p>Pick a day and time on our booking page and you will get an email confirmation right away.</p><a class="btn btn-coral btn-block" target="_blank" rel="noopener" href="${esc(bookUrl)}">Open booking page</a><p class="form-msg" style="margin-top:12px">Prefer to call? ${esc(S.phone)}</p>`;
     resForm.after(card);
